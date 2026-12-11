@@ -2,7 +2,7 @@ package com.eventlab.event.Dto;
 
 import lombok.*;
 
-import java.util.Date;
+import java.time.LocalDateTime;
 
 @AllArgsConstructor
 @NoArgsConstructor
@@ -12,7 +12,7 @@ public class EventResponseDTO {
 	private Long idEvent;
 	private String title;
 	private String description;
-	private Date eventDate;
+	private LocalDateTime eventDate;
 	private String location;
 	private Long maxSeats;
 
