@@ -18,4 +18,5 @@ public class EventRequestDTO {
 	private LocalDateTime eventDate;
 	private String location;
 	private Integer maxSeats;
+
 }
