@@ -9,7 +9,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
-import java.util.Date;
 
 @Getter
 @Setter
@@ -39,7 +38,7 @@ public class Event {
 	@Min(value= 1 )
 	private Long maxSeats;
 
-	public Event(String title, String description, LocalDateTime eventDate, String location, Integer maxSeats) {
+	public Event(String title, String description, LocalDateTime eventDate, String location, Long maxSeats) {
 		this.title = title;
 		this.description = description;
 		this.eventDate = eventDate;
