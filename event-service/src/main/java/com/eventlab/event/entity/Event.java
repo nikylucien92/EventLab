@@ -43,5 +43,6 @@ public class Event {
 		this.description = description;
 		this.eventDate = eventDate;
 		this.location = location;
+		this.maxSeats = maxSeats;
 	}
 }
