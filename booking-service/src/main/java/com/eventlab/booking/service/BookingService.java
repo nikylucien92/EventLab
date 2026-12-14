@@ -32,7 +32,7 @@ public class BookingService {
         this.eventClient = eventClient;
     }
 
-    public BookingResponseDTO bookEvent(BookingRequestDTO request) {
+    public synchronized BookingResponseDTO bookEvent(BookingRequestDTO request) {
 
         // Recupero dell'evento tramite Event Service
         EventResponseDTO event =
