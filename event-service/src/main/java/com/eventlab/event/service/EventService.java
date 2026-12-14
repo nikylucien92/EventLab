@@ -65,3 +65,4 @@ public class EventService {
 		return eventMapper.toDto(updatedEvent);
 	}
 }
+

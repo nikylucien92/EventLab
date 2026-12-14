@@ -4,6 +4,7 @@ package com.eventlab.event.controller;
 import com.eventlab.event.Dto.EventRequestDTO;
 import com.eventlab.event.Dto.EventResponseDTO;
 import com.eventlab.event.service.EventService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -32,14 +33,14 @@ public class EventController {
 	}
 
 	@PostMapping
-	public ResponseEntity<EventResponseDTO>createEvent(@RequestBody EventRequestDTO requestDto){
+	public ResponseEntity<EventResponseDTO>createEvent(@Valid @RequestBody EventRequestDTO requestDto){
 		EventResponseDTO response = eventService.createEvent(requestDto);
 
 		return ResponseEntity.status(HttpStatus.CREATED).body(response);
 	}
 
 	@PutMapping("/{id}")
-	public ResponseEntity<EventResponseDTO>updateEvent(@PathVariable Long id ,  @RequestBody EventRequestDTO dto){
+	public ResponseEntity<EventResponseDTO>updateEvent(@PathVariable Long id , @Valid @RequestBody EventRequestDTO dto){
 		return ResponseEntity.ok(eventService.updateEvent(id, dto));
 	}
 
