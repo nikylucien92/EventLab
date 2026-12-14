@@ -23,14 +23,13 @@ public class BookingController {
     }
 
     @PostMapping
-    public ResponseEntity<?> bookEvent(@RequestBody BookingRequestDTO requestDto){
+    public ResponseEntity<BookingResponseDTO> bookEvent(
+            @RequestBody BookingRequestDTO request) {
 
-        try{
-            BookingResponseDTO response = service.bookEvent(requestDto);
-            return  ResponseEntity.status(HttpStatus.CREATED).body(response);
-        }catch (DuplicateBookingException e){
-            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
-        }
+        BookingResponseDTO response = service.bookEvent(request);
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(response);
     }
 
     @GetMapping("/event/{eventId}")
@@ -44,18 +43,12 @@ public class BookingController {
     }
 
     @DeleteMapping("/{bookingId}")
-    public ResponseEntity<?> deleteBooking(@PathVariable Long bookingId){
+    public ResponseEntity<Void> deleteBooking(
+            @PathVariable Long bookingId) {
 
-        try{
-            service.deleteBooking(bookingId);
-            return ResponseEntity.noContent().build();
-        }catch (BookingNotFoundException e){
-            return ResponseEntity
-                    .status(HttpStatus.NOT_FOUND)
-                    .body(e.getMessage());
+        service.deleteBooking(bookingId);
 
-        }
-
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/event/{eventId}/count")

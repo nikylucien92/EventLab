@@ -1,7 +1,9 @@
 package com.eventlab.booking.service;
 
+import com.eventlab.booking.client.EventClient;
 import com.eventlab.booking.dto.BookingRequestDTO;
 import com.eventlab.booking.dto.BookingResponseDTO;
+import com.eventlab.booking.dto.EventResponseDTO;
 import com.eventlab.booking.entity.Booking;
 import com.eventlab.booking.exceptions.BookingNotFoundException;
 import com.eventlab.booking.exceptions.DuplicateBookingException;
@@ -17,14 +19,23 @@ public class BookingService {
 
     private final BookingMapper mapper;
     private final BookingRepository repo;
+    private final EventClient eventClient;
 
     public BookingService(BookingMapper mapper,
-                          BookingRepository repo) {
+                          BookingRepository repo,
+                          EventClient eventClient) {
         this.mapper = mapper;
         this.repo = repo;
+        this.eventClient = eventClient;
     }
 
     public BookingResponseDTO bookEvent(BookingRequestDTO request) {
+
+        EventResponseDTO event =
+                eventClient.getEventById(request.getEventId());
+
+        System.out.println(event.getTitle());
+
 
         if (repo.existsByEventIdAndParticipantEmail(
                 request.getEventId(),
