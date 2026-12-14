@@ -9,15 +9,16 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
 import org.springframework.web.client.ResourceAccessException;
 import org.springframework.web.client.RestClient;
+import org.springframework.beans.factory.annotation.Value;
 
 @Component
 public class EventClient {
 
     private final RestClient restClient;
 
-    public EventClient() {
+    public EventClient(@Value("${event.service.url}") String eventServiceUrl) {
         this.restClient = RestClient.builder()
-                .baseUrl("http://localhost:8081")
+                .baseUrl(eventServiceUrl)
                 .build();
     }
 
