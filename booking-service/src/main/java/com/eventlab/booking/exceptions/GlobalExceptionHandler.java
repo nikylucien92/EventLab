@@ -87,4 +87,28 @@ public class GlobalExceptionHandler {
                 request
         );
     }
+
+    @ExceptionHandler(EventExpiredException.class)
+    public ResponseEntity<ErrorResponseDTO> handleEventFull(
+            EventExpiredException ex,
+            WebRequest request
+    ){
+        return buildResponse(
+                HttpStatus.CONFLICT,
+                ex.getMessage(),
+                request
+        );
+    }
+
+    @ExceptionHandler(EventFullException.class)
+    public ResponseEntity<ErrorResponseDTO> handleEventFull(
+            EventFullException ex,
+            WebRequest request
+    ){
+        return buildResponse(
+                HttpStatus.CONFLICT,
+                ex.getMessage(),
+                request
+        );
+    }
 }
