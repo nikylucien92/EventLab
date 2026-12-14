@@ -39,7 +39,6 @@ public class GlobalExceptionEvent {
 		);
 	}
 
-	// 400 - Errore di validazione DTO
 	@ExceptionHandler(MethodArgumentNotValidException.class)
 	public ResponseEntity<ErrorResponseDto> handleValidation(
 			MethodArgumentNotValidException ex,
@@ -55,6 +54,17 @@ public class GlobalExceptionEvent {
 		return buildResponse(
 				HttpStatus.BAD_REQUEST,
 				message,
+				request
+		);
+	}
+	@ExceptionHandler(DuplicateEventException.class)
+	public ResponseEntity<ErrorResponseDto> handleDuplicateEvent(
+			DuplicateEventException ex,
+			WebRequest request) {
+
+		return buildResponse(
+				HttpStatus.CONFLICT,
+				ex.getMessage(),
 				request
 		);
 	}
