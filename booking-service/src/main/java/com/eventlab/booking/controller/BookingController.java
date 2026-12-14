@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 import java.util.List;
 
@@ -24,7 +25,7 @@ public class BookingController {
 
     @PostMapping
     public ResponseEntity<BookingResponseDTO> bookEvent(
-            @RequestBody BookingRequestDTO request) {
+            @Valid @RequestBody BookingRequestDTO request) {
 
         BookingResponseDTO response = service.bookEvent(request);
 
