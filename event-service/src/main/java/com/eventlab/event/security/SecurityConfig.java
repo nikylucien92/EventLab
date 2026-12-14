@@ -21,7 +21,7 @@ public class SecurityConfig {
 				.csrf(csrf -> csrf.disable())
 				.sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 				.authorizeHttpRequests(auth -> auth
-						.requestMatchers(HttpMethod.GET, "/api/events/**").hasAnyRole("USER", "ADMIN")
+						.requestMatchers(HttpMethod.GET,"/api/events","/api/events/**").permitAll()
 						.requestMatchers(HttpMethod.POST, "/api/events").hasRole("ADMIN")
 						.requestMatchers(HttpMethod.PUT, "/api/events/**").hasRole("ADMIN")
 						.anyRequest().authenticated()
