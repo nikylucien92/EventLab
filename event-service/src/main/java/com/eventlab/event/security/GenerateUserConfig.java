@@ -1,5 +1,6 @@
 package com.eventlab.event.security;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.core.userdetails.User;
@@ -13,21 +14,17 @@ public class GenerateUserConfig {
 
 	@Bean
 	public UserDetailsService userDetailsService(
-			PasswordEncoder passwordEncoder) {
+			PasswordEncoder passwordEncoder,
+			@Value("${security.admin.username}") String username,
+			@Value("${security.admin.password}") String password) {
 
 		UserDetails admin = User.builder()
-				.username("operatore")
-				.password(passwordEncoder.encode("admin123"))
+				.username(username)
+				.password(passwordEncoder.encode(password))
 				.roles("ADMIN")
 				.build();
 
-		UserDetails user = User.builder()
-				.username("cliente")
-				.password(passwordEncoder.encode("user123"))
-				.roles("USER")
-				.build();
-
-		return new InMemoryUserDetailsManager(admin, user);
+		return new InMemoryUserDetailsManager(admin);
 	}
 
 }
