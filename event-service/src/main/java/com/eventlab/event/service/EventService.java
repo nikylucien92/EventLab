@@ -45,9 +45,13 @@ public class EventService {
 
 	public EventResponseDTO createEvent(EventRequestDTO eventRequestDTO) {
 
-		if(eventRepository.existsByTitle(eventRequestDTO.getTitle())) {
-			 throw new DuplicateEventException("Esiste già un evento con titolo : " + eventRequestDTO.getTitle());
-		}
+    if (eventRequestDTO.getTitle() == null || eventRequestDTO.getTitle().trim().isEmpty()) {
+        throw new IllegalArgumentException("Il titolo dell'evento è obbligatorio");
+    }
+
+    if (eventRepository.existsByTitle(eventRequestDTO.getTitle())) {
+        throw new DuplicateEventException("Esiste già un evento con titolo : " + eventRequestDTO.getTitle());
+    }
 		Event event=eventMapper.toEntity(eventRequestDTO);
 		eventRepository.save(event);
 		return eventMapper.toDto(event);
@@ -57,7 +61,7 @@ public class EventService {
 		Event event = eventRepository.findById(id)
 				.orElseThrow(() ->
 						new EntityNotFoundException(
-								"Evento non trovato con ID: ")
+								"Evento non trovato con ID: " )
 				);
 
 		if (eventRepository.existsByTitleAndIdEventNot(
