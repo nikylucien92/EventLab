@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>EventLab - Componenti grafici</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-brand">
+                EventLab
+            </a>
+
+            <nav class="navbar-links">
+                <a href="index.html">Eventi</a>
+                <a href="admin.html">Area operatore</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <h1>Componenti grafici EventLab</h1>
+        <p>Riferimento condiviso per lo sviluppo frontend.</p>
+
+        <section>
+            <h2>Pulsanti</h2>
+
+            <button class="btn btn-primary">Prenota</button>
+            <button class="btn btn-secondary">Indietro</button>
+            <button class="btn btn-danger">Elimina</button>
+            <button class="btn btn-primary" disabled>
+                Evento completo
+            </button>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>Card</h2>
+
+            <div class="card">
+                <h3>Workshop Java</h3>
+                <p>Introduzione alla programmazione Java.</p>
+
+                <button class="btn btn-primary">
+                    Prenota
+                </button>
+            </div>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>Form</h2>
+
+            <div class="card">
+
+                <div class="form-group">
+                    <label for="name">Nome partecipante</label>
+
+                    <input type="text"
+                           id="name"
+                           class="form-control"
+                           placeholder="Inserisci il nome">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+
+                    <input type="email"
+                           id="email"
+                           class="form-control"
+                           placeholder="nome@esempio.it">
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Descrizione</label>
+
+                    <textarea id="description"
+                              class="form-control"></textarea>
+                </div>
+
+                <button class="btn btn-primary">
+                    Conferma
+                </button>
+
+            </div>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>Badge</h2>
+
+            <span class="badge badge-success">
+                Disponibile
+            </span>
+
+            <span class="badge badge-danger">
+                Completo
+            </span>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>Messaggi</h2>
+
+            <div class="alert alert-success">
+                Operazione completata con successo.
+            </div>
+
+            <div class="alert alert-danger">
+                Si è verificato un errore.
+            </div>
+        </section>
+
+        <hr>
+
+        <section>
+            <h2>Tabelle</h2>
+
+            <div class="card">
+                <div class="table-wrapper">
+
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>E-mail</th>
+                                <th>Azioni</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Mario Rossi</td>
+                                <td>mario@example.it</td>
+                                <td>
+                                    <button class="btn btn-danger">
+                                        Elimina
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Luca Verdi</td>
+                                <td>luca@example.it</td>
+                                <td>
+                                    <button class="btn btn-danger">
+                                        Elimina
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
