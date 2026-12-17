@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 async function loadEvents() {
     const tbody = document.querySelector("#eventsTable tbody");
     const events = await getEvents();
+    
 
     tbody.innerHTML = "";
 
@@ -14,7 +15,20 @@ async function loadEvents() {
     }
 }
 
-// TABELLA GESTIONE EVENTI
+async function loadBookings(eventId, username, password) {
+    const tbody = document.querySelector("#bookingsTable tbody");
+    const bookings = await getBookings(eventId, username, password);
+
+    tbody.innerHTML = "";
+
+    for (const booking of bookings) {
+        const tableRow = createBookingTableRow(booking);
+        tbody.appendChild(tableRow);
+    }
+
+    return bookings;
+}
+// TABELLA GESTIONE EVENTI e PRENOTAZIONI
 
 async function createTableRow(event) {
     const tableRow = document.createElement("tr");
@@ -24,13 +38,13 @@ async function createTableRow(event) {
         <td></td>
         <td>${bookedSeats}/${event.maxSeats}</td>
         <td>
-            <button class="btn-icon"
+            <button class="btn-icon edit-event-btn"
                     title="Modifica evento"
                     aria-label="Modifica evento">
                 <img src="assets/icons/pencil-fill.svg" alt="">
             </button>
 
-            <button class="btn-icon"
+            <button class="btn-icon view-bookings-btn"
                     title="Visualizza prenotazioni"
                     aria-label="Visualizza prenotazioni">
                 <img src="assets/icons/people-fill.svg" alt="">
@@ -40,8 +54,38 @@ async function createTableRow(event) {
 
     tableRow.cells[0].textContent = event.title;
 
+    const editBtn = tableRow.querySelector(".edit-event-btn");
+    const bookingsBtn = tableRow.querySelector(".view-bookings-btn");
+
+    editBtn.addEventListener("click", () => editEvent(event));
+    bookingsBtn.addEventListener("click", () => showBookings(event));
+
     return tableRow;
 }
+
+function createBookingTableRow(booking){
+    const tableRow = document.createElement("tr");
+
+    tableRow.innerHTML = `
+        <td></td>
+        <td></td>
+        <td>
+            <button class="btn-icon delete-booking-btn"
+                title="Elimina Prenotazione"
+                aria-label="Elimina Prenotazione">
+                <img src="assets/icons/trash.svg" alt="">
+            </button>
+        </td>
+    `;
+
+    tableRow.cells[0].textContent = booking.participantName;
+    tableRow.cells[1].textContent = booking.participantEmail;
+
+    return tableRow;
+}
+
+
+
 
 /*
 =======================================
@@ -61,10 +105,14 @@ const maxSeatsInput = document.getElementById("maxSeats");
 
 const newEventBtn = document.getElementById("newEventBtn");
 const closeModalBtn = document.getElementById("closeModal");
+const confirmBtn = document.getElementById("confirmCreationBtn");
+let editingEventId = null; //per gestire logica bottone inserimento evento/modifica
 
 const eventModal = document.getElementById("eventModal");
 const eventForm = document.getElementById("eventForm");
 const eventFormMessage = document.getElementById("eventFormMessage");
+
+
 
 
 // DATA MINIMA EVENTO
@@ -86,11 +134,15 @@ function updateMinDate() {
 // LOGICA FORM
 
 newEventBtn.addEventListener("click", () => {
+    editingEventId = null;
+    eventForm.reset();
+
     updateMinDate();
 
     eventFormMessage.className = "alert hidden";
     eventFormMessage.textContent = "";
 
+    confirmBtn.innerText = "Inserisci";
     eventModal.showModal();
 });
 
@@ -115,34 +167,71 @@ eventForm.addEventListener("submit", (e) => {
         maxSeats: Number(maxSeatsInput.value)
     };
 
-    openCredentialsModal(
+    if(editingEventId === null){
+        //Crea evento
+        openCredentialsModal(
         "Inserisci le credenziali per creare l'evento.",
 
-        async (username, password) => {
+            async (username, password) => {
 
-            await createEvent(event, username, password);
+                await createEvent(event, username, password);
 
-            eventForm.reset();
-            eventModal.close();
+                eventForm.reset();
+                eventModal.close();
 
-            try {
-                await loadEvents();
+                try {
+                    await loadEvents();
 
-                alert("Evento creato con successo!");
+                    alert("Evento creato con successo!");
 
-            } catch (error) {
+                } catch (error) {
 
-                console.error(
-                    "Errore durante l'aggiornamento della tabella:",
-                    error
-                );
+                    console.error(
+                        "Errore durante l'aggiornamento della tabella:",
+                        error
+                    );
 
-                alert(
-                    "Evento creato, ma impossibile aggiornare la tabella."
-                );
+                    alert(
+                        "Evento creato, ma impossibile aggiornare la tabella."
+                    );
+                }
             }
-        }
-    );
+        );
+    }else{
+        //Modifica Evento
+        openCredentialsModal(
+        "Inserisci le credenziali per modificare l'evento.",
+
+            async (username, password) => {
+
+                await updateEvent(editingEventId, event, username, password);
+                editingEventId = null;   
+
+                eventForm.reset();
+                eventModal.close();
+
+                try {
+                    await loadEvents();
+
+                    alert("Evento Modificato con successo!");
+
+                } catch (error) {
+
+                    console.error(
+                        "Errore durante l'aggiornamento della tabella:",
+                        error
+                    );
+
+                    alert(
+                        "Evento modificato, ma impossibile aggiornare la tabella."
+                    );
+                }
+            }
+        );
+     
+    }
+
+
 });
 
 
@@ -265,3 +354,64 @@ credentialsModal.addEventListener("cancel", (e) => {
         e.preventDefault();
     }
 });
+
+/*
+==========================
+
+MODIFICA EVENTO
+
+========================
+*/
+
+
+function editEvent(event){
+
+    eventModal.showModal();
+    confirmBtn.innerText="Modifica"
+
+    editingEventId = event.idEvent;
+
+    titleInput.value=event.title;
+    descriptionInput.value=event.description;
+    dateInput.value=event.eventDate;
+    locationInput.value=event.location;
+    maxSeatsInput.value=event.maxSeats;
+
+}
+
+
+/*
+========================
+
+MOSTRA PARTECIPANTI
+
+========================
+*/  
+
+function showBookings(event) {
+    const bookingsSection = document.getElementById("bookingsSection");
+    const selectedEventTitle = document.getElementById("selectedEventTitle");
+    const selectedEventSeats = document.getElementById("selectedEventSeats");
+
+    openCredentialsModal(
+        "Inserisci le credenziali per visualizzare le prenotazioni.",
+
+        async (username, password) => {
+            const bookings = await loadBookings(
+                event.idEvent,
+                username,
+                password
+            );
+
+            selectedEventTitle.textContent = event.title;
+
+            const bookedSeats = bookings.length;
+            const availableSeats = event.maxSeats - bookedSeats;
+
+            selectedEventSeats.textContent =
+                `${bookedSeats} posti prenotati · ${availableSeats} disponibili`;
+
+            bookingsSection.classList.remove("hidden");
+        }
+    );
+}

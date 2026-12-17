@@ -166,7 +166,8 @@
                             </button>
 
                             <button type="submit"
-                                    class="btn btn-primary">
+                                    class="btn btn-primary"
+                                    id="confirmCreationBtn">
                                 Crea evento
                             </button>
 
@@ -175,8 +176,9 @@
                     </form>
 
                 </dialog>
-
-
+                
+        
+        <!--Tabella eventi-->
         <div class="table-wrapper">
             <table class="table" id="eventsTable">
                 <thead>
@@ -191,6 +193,33 @@
                 </tbody>
             </table>
         </div>
+
+        <section id="bookingsSection" class="hidden">
+            <h2>Gestione Prenotazioni</h2>
+            <div class="event-summary" id="eventSummary">
+                <span class="event-summary-label">Evento selezionato</span>
+                <h3 id="selectedEventTitle"></h3>
+                <p id="selectedEventSeats"></p>
+            </div>
+            <div class="table-wrapper">
+                <table class="table" id="bookingsTable">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Email</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+
+
     </main>
 
     <script src="js/api.js"></script>
