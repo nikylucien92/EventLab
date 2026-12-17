@@ -64,6 +64,8 @@ async function createTableRow(event) {
 }
 
 function createBookingTableRow(booking){
+    console.log(booking);
+
     const tableRow = document.createElement("tr");
 
     tableRow.innerHTML = `
@@ -80,6 +82,10 @@ function createBookingTableRow(booking){
 
     tableRow.cells[0].textContent = booking.participantName;
     tableRow.cells[1].textContent = booking.participantEmail;
+
+    const deleteBookingBtn = tableRow.querySelector(".delete-booking-btn");
+
+    deleteBookingBtn.addEventListener("click", () => openDeleteBookingModal(booking));
 
     return tableRow;
 }
@@ -113,6 +119,8 @@ const eventForm = document.getElementById("eventForm");
 const eventFormMessage = document.getElementById("eventFormMessage");
 
 
+let bookingCredentials = null; // per conservare credenziali per eliminazione
+let selectedBookingsEvent = null;
 
 
 // DATA MINIMA EVENTO
@@ -397,11 +405,20 @@ function showBookings(event) {
         "Inserisci le credenziali per visualizzare le prenotazioni.",
 
         async (username, password) => {
+
+            bookingCredentials = null;
+
             const bookings = await loadBookings(
                 event.idEvent,
                 username,
                 password
             );
+
+            bookingCredentials = {
+                username: username,
+                password: password
+            };
+            selectedBookingsEvent = event;
 
             selectedEventTitle.textContent = event.title;
 
@@ -415,3 +432,115 @@ function showBookings(event) {
         }
     );
 }
+
+const deleteModal = document.getElementById("deleteBookingModal");
+const bookingNameField = document.getElementById("deleteBookingName");
+const bookingEmailField = document.getElementById("deleteBookingEmail");
+
+const finalDeleteBtn = document.getElementById("confirmDeleteBookingBtn");
+const deleteBookingMessage = document.getElementById("deleteBookingMessage");
+const closeDeleteBookingModal = document.getElementById("closeDeleteBookingModal");
+
+let selectedBooking = null;
+
+
+function openDeleteBookingModal(booking) {
+
+    selectedBooking = booking;
+
+    bookingNameField.textContent = booking.participantName;
+    bookingEmailField.textContent = booking.participantEmail;
+
+    deleteBookingMessage.textContent = "";
+    deleteBookingMessage.classList.add("hidden");
+
+    deleteModal.showModal();
+}
+
+closeDeleteBookingModal.addEventListener("click", () => {
+    deleteModal.close();
+});
+
+deleteModal.addEventListener("close", () => {
+    selectedBooking = null;
+});
+
+
+finalDeleteBtn.addEventListener("click", async () => {
+
+    if (!selectedBooking || !bookingCredentials ||
+        !selectedBookingsEvent || finalDeleteBtn.disabled) {
+        return;
+    }
+
+    deleteBookingMessage.classList.add("hidden");
+
+    finalDeleteBtn.disabled = true;
+    closeDeleteBookingModal.disabled = true;
+
+    const username = bookingCredentials.username;
+    const password = bookingCredentials.password;
+
+    try {
+
+        await deleteBooking(
+            selectedBooking.id,
+            username,
+            password
+        );
+
+        try {
+
+            const bookings = await loadBookings(
+                selectedBookingsEvent.idEvent,
+                username,
+                password
+            );
+
+            const bookedSeats = bookings.length;
+            const availableSeats =
+                selectedBookingsEvent.maxSeats - bookedSeats;
+
+            document.getElementById("selectedEventSeats").textContent =
+                `${bookedSeats} posti prenotati · ${availableSeats} disponibili`;
+
+            await loadEvents();
+
+            deleteModal.close();
+
+            alert("Prenotazione eliminata con successo!");
+
+        } catch (error) {
+
+            console.error(error);
+
+            deleteModal.close();
+
+            document.getElementById("bookingsSection")
+                .classList.add("hidden");
+
+            bookingCredentials = null;
+            selectedBookingsEvent = null;
+
+            alert("Prenotazione eliminata, ma impossibile aggiornare la pagina.");
+
+        }
+
+    } catch (error) {
+
+        deleteBookingMessage.textContent = error.message;
+        deleteBookingMessage.className = "alert alert-danger";
+
+    } finally {
+
+        finalDeleteBtn.disabled = false;
+        closeDeleteBookingModal.disabled = false;
+
+    }
+});
+
+deleteModal.addEventListener("cancel", (e) => {
+    if (finalDeleteBtn.disabled) {
+        e.preventDefault();
+    }
+});

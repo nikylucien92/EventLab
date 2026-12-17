@@ -186,3 +186,38 @@ BOOKINGS TABLE
 #bookingsSection h2 {
     margin-bottom: 20px;
 }
+
+/*Per eliminazione prenotazione*/
+
+#deleteBookingModal {
+    width: 450px;
+    max-width: 90%;
+    padding: 24px;
+    margin: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+}
+
+#deleteBookingModal::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.delete-booking-summary {
+    background-color: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    padding: 16px;
+    margin: 20px 0;
+}
+
+.delete-booking-summary strong {
+    color: var(--color-primary);
+}
+
+.delete-booking-summary p {
+    margin: 4px 0 0;
+    color: var(--color-text-secondary);
+    overflow-wrap: anywhere;
+}

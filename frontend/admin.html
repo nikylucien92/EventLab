@@ -217,7 +217,42 @@
             </div>
         </section>
 
+        <dialog id="deleteBookingModal">
 
+            <h2>Elimina prenotazione</h2>
+
+            <p class="modal-description">
+                Sei sicuro di voler eliminare questa prenotazione?
+                L'operazione non può essere annullata.
+            </p>
+
+            <div class="delete-booking-summary">
+                <strong id="deleteBookingName"></strong>
+                <p id="deleteBookingEmail"></p>
+            </div>
+
+            <div id="deleteBookingMessage"
+                class="alert hidden"
+                role="alert">
+            </div>
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        id="closeDeleteBookingModal">
+                    Annulla
+                </button>
+
+                <button type="button"
+                        class="btn btn-danger"
+                        id="confirmDeleteBookingBtn">
+                    Elimina prenotazione
+                </button>
+
+            </div>
+
+        </dialog>
 
 
     </main>
