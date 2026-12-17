@@ -27,3 +27,94 @@
 .btn-icon:hover {
     background-color: var(--color-background);
 }
+
+
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.page-header h1 {
+    margin: 0;
+}
+
+
+
+#loginModal {
+    width: 380px;
+    max-width: 90%;
+    padding: 24px;
+    margin: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+#loginModal::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+#loginForm button {
+    width: 100%;
+    margin-top: 8px;
+}
+
+
+/* =========================
+   Dialog gestione eventi
+   ========================= */
+
+#eventModal,
+#credentialsModal  {
+    width: 500px;
+    max-width: 90%;
+    max-height: 90vh;
+    padding: 24px;
+    margin: auto;
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+#eventModal::backdrop,
+#credentialsModal::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+#eventModal h2 {
+    margin-bottom: 4px;
+}
+
+.modal-description {
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    margin-top: 0;
+    margin-bottom: 24px;
+}
+
+.date-input {
+    width: auto;
+    max-width: 100%;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 16px;
+    margin-top: 24px;
+    border-top: 1px solid var(--color-border);
+}
+
+#credentialsModal {
+    width: 380px;
+}
