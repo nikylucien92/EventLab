@@ -90,10 +90,10 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(EventExpiredException.class)
-    public ResponseEntity<ErrorResponseDTO> handleEventFull(
+    public ResponseEntity<ErrorResponseDTO> handleEventExpired(
             EventExpiredException ex,
-            WebRequest request
-    ){
+            WebRequest request) {
+
         return buildResponse(
                 HttpStatus.CONFLICT,
                 ex.getMessage(),
