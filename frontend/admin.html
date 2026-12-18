@@ -23,7 +23,232 @@
     </header>
 
     <main class="container">
-      <h1>Area operatore</h1>
+
+
+        <div class="page-header">
+            <h1>Gestione eventi</h1>
+
+            <button class="btn btn-primary" id="newEventBtn">
+                + Nuovo evento
+            </button>
+        </div>
+
+        <dialog id="credentialsModal">
+
+            <h2>Conferma operazione</h2>
+
+            <p class="modal-description" id="credentialsDescription">
+                Inserisci le credenziali dell'operatore.
+            </p>
+
+            <form id="credentialsForm">
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text"
+                        id="username"
+                        class="form-control"
+                        autocomplete="username"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password"
+                        id="password"
+                        class="form-control"
+                        autocomplete="current-password"
+                        required>
+                </div>
+
+                <div id="credentialsMessage"
+                    class="alert hidden"
+                    role="alert">
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button"
+                            class="btn btn-secondary"
+                            id="closeCredentialsModal">
+                        Annulla
+                    </button>
+
+                    <button type="submit"
+                            class="btn btn-primary"
+                            id="confirmCredentialsBtn">
+                        Conferma
+                    </button>
+                </div>
+
+            </form>
+
+        </dialog>
+
+
+
+
+        
+
+                <dialog id="eventModal">
+
+                    <h2>Nuovo evento</h2>
+
+                    <p class="modal-description">
+                        Inserisci le informazioni relative all'evento.
+                    </p>
+
+                    <form id="eventForm">
+
+                        <div class="form-group">
+                            <label for="title">Titolo evento</label>
+                            <input type="text"
+                                id="title"
+                                name="title"
+                                class="form-control"
+                                placeholder="Es. Workshop Java"
+                                maxlength="100"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description">Descrizione evento</label>
+                            <textarea id="description"
+                                    name="description"
+                                    class="form-control"
+                                    placeholder="Inserisci una breve descrizione..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="date">Data evento</label>
+                            <input type="datetime-local"
+                                id="date"
+                                name="date"
+                                class="form-control date-input"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="location">Luogo</label>
+                            <input type="text"
+                                id="location"
+                                name="location"
+                                class="form-control"
+                                placeholder="Es. Napoli"
+                                required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="maxSeats">Numero massimo di posti</label>
+                            <input type="number"
+                                id="maxSeats"
+                                name="maxSeats"
+                                class="form-control"
+                                placeholder="Es. 20"
+                                min="1"
+                                step="1"
+                                required>
+                        </div>
+                        <div id="eventFormMessage" class="alert hidden" role="alert"></div>
+
+                        <div class="modal-actions">
+
+                            <button type="button"
+                                    class="btn btn-secondary"
+                                    id="closeModal">
+                                Annulla
+                            </button>
+
+                            <button type="submit"
+                                    class="btn btn-primary"
+                                    id="confirmCreationBtn">
+                                Crea evento
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </dialog>
+                
+        
+        <!--Tabella eventi-->
+        <div class="table-wrapper">
+            <table class="table" id="eventsTable">
+                <thead>
+                    <tr>
+                        <th>Evento</th>
+                        <th>Posti</th>
+                        <th>Azioni</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                </tbody>
+            </table>
+        </div>
+
+        <section id="bookingsSection" class="hidden">
+            <h2>Gestione Prenotazioni</h2>
+            <div class="event-summary" id="eventSummary">
+                <span class="event-summary-label">Evento selezionato</span>
+                <h3 id="selectedEventTitle"></h3>
+                <p id="selectedEventSeats"></p>
+            </div>
+            <div class="table-wrapper">
+                <table class="table" id="bookingsTable">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Email</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <dialog id="deleteBookingModal">
+
+            <h2>Elimina prenotazione</h2>
+
+            <p class="modal-description">
+                Sei sicuro di voler eliminare questa prenotazione?
+                L'operazione non può essere annullata.
+            </p>
+
+            <div class="delete-booking-summary">
+                <strong id="deleteBookingName"></strong>
+                <p id="deleteBookingEmail"></p>
+            </div>
+
+            <div id="deleteBookingMessage"
+                class="alert hidden"
+                role="alert">
+            </div>
+
+            <div class="modal-actions">
+
+                <button type="button"
+                        class="btn btn-secondary"
+                        id="closeDeleteBookingModal">
+                    Annulla
+                </button>
+
+                <button type="button"
+                        class="btn btn-danger"
+                        id="confirmDeleteBookingBtn">
+                    Elimina prenotazione
+                </button>
+
+            </div>
+
+        </dialog>
+
+
+
     </main>
 
     <script src="js/api.js"></script>
