@@ -1,0 +1,192 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f3f8f9;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #111f2e;
+}
+
+.topbar {
+    background: #143047;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 700;
+    padding: 14px 20px;
+}
+
+.topbar div {
+    max-width: 580px;
+    margin: 0 auto;
+}
+
+.booking-card {
+    max-width: 380px;
+    margin: 18px auto;
+    padding: 18px;
+    background: #fff;
+    border: 1px solid #dde4e8;
+    border-radius: 10px;
+}
+
+.back {
+    color: #0b7075;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+h1 {
+    font-size: 22px;
+    margin: 14px 0;
+}
+
+.summary {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px;
+    background: #f1f5f7;
+    border-radius: 8px;
+}
+
+#summary-icon {
+    font-size: 30px;
+    color: #0b5c8c;
+}
+
+.summary h2 {
+    margin: 0 0 8px;
+    font-size: 15px;
+}
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 11px;
+    color: #4b5563;
+}
+
+label {
+    display: block;
+    margin: 14px 0 6px;
+    font-size: 12px;
+}
+
+label b {
+    color: #e8391f;
+}
+
+input {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #c4ced4;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+#confirm {
+    width: 100%;
+    margin-top: 16px;
+    padding: 11px;
+    border: 0;
+    border-radius: 6px;
+    background: #0b7075;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+#confirm:disabled {
+    background: #b9c4cc;
+    cursor: not-allowed;
+}
+
+#message {
+    margin: 10px 0 0;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* le card una sotto l'altra */
+#events-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* il riquadro di ogni evento */
+#events-list .event-card {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    box-sizing: border-box;
+    padding: 12px 16px;
+    background: #fff;
+    border: 1px solid #dde4e8;
+    border-radius: 10px;
+}
+
+/*  stato */
+#events-list .status {
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+}
+
+#events-list .status.available {
+    background: #0f7a3d;
+}
+
+#events-list .status.complete {
+    background: #e8391f;
+}
+
+/* bottone Prenota */
+#events-list .btn-book {
+    box-sizing: border-box;
+    width: 110px;
+    flex-shrink: 0;
+    padding: 10px 0;
+    border: none;
+    border-radius: 6px;
+    background: #0b7075;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#events-list .btn-book:disabled {
+    background: #b9c4cc;
+    cursor: not-allowed;
+}
+
+/* barra di avanzamento */
+#events-list .progress {
+    width: 100%;
+    height: 8px;
+    margin-top: 10px;
+    overflow: hidden;
+    background: #e2e8ec;
+    border-radius: 10px;
+}
+
+#events-list .progress span {
+    display: block;
+    height: 100%;
+    background: #0b7075;
+    border-radius: 10px;
+}
+
+/* evento completo: barra piena e rossa */
+#events-list .progress.full span {
+    background: #e8391f;
+}
