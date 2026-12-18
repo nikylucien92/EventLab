@@ -22,10 +22,11 @@ public class Event {
 	@Setter(AccessLevel.NONE)
 	private Long idEvent;
 
-	@Column(name = "title" , nullable = false)
+	@Column(name = "title" , nullable = false , unique=true)
 	private String title;
 
-	@Column(name = "description")
+	@Column(name = "description", length=1000)
+
 	private String description;
 
 	@Column(name = "event_date" , nullable = false)
