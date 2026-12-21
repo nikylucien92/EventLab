@@ -2,7 +2,10 @@ package com.eventlab.event;
 
 import com.eventlab.event.Dto.EventRequestDTO;
 import com.eventlab.event.Dto.EventResponseDTO;
+import com.eventlab.event.client.BookingClient;
 import com.eventlab.event.entity.Event;
+import com.eventlab.event.exception.BookingServiceUnavailableException;
+import com.eventlab.event.exception.InvalidCapacityException;
 import com.eventlab.event.mapper.EventMapper;
 import com.eventlab.event.repository.EventRepository;
 import com.eventlab.event.service.EventService;
@@ -12,8 +15,11 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.test.util.ReflectionTestUtils;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
@@ -29,6 +35,9 @@ public class EventServiceTest {
 
 	@InjectMocks
 	private EventService eventService;
+
+	@Mock
+	private BookingClient bookingClient;
 
 	@Test
 	void createEvent_shouldSaveEventWithValidData(){
@@ -135,6 +144,149 @@ public class EventServiceTest {
 		verify(eventRepository, times(1)).save(event);
 		verify(eventMapper, times(1)).toDto(event);
 
+	}
+
+	@Test
+	void shouldRejectCapacityBelowActiveBookings() {
+
+			Long eventId = 4L;
+
+		Event event = new Event();
+
+		ReflectionTestUtils.setField(event, "idEvent", eventId);
+
+		event.setTitle("Concerto");
+		event.setDescription("Evento musicale");
+		event.setLocation("Roma");
+		event.setEventDate(LocalDateTime.now().plusDays(10));
+		event.setMaxSeats(20L);
+
+		// Creo la richiesta di aggiornamento
+		EventRequestDTO request = new EventRequestDTO();
+
+		request.setTitle("Concerto");
+		request.setDescription("Evento musicale");
+		request.setLocation("Roma");
+		request.setEventDate(LocalDateTime.now().plusDays(10));
+		request.setMaxSeats(14L);
+
+		// Simulo il recupero dell'evento esistente
+		when(eventRepository.findById(eventId))
+				.thenReturn(Optional.of(event));
+
+		// Simulo che non esistano altri eventi con lo stesso titolo
+		when(eventRepository.existsByTitleAndIdEventNot(
+				request.getTitle(), eventId))
+				.thenReturn(false);
+
+		// Simulo 15 prenotazioni attive
+		when(bookingClient.getActiveBookings(eventId))
+				.thenReturn(15L);
+
+		// Act & Assert
+		assertThrows(
+				InvalidCapacityException.class,
+				() -> eventService.updateEvent(eventId, request)
+		);
+
+		// Verifico le chiamate
+		verify(eventRepository).findById(eventId);
+
+		verify(eventRepository).existsByTitleAndIdEventNot(
+				request.getTitle(), eventId);
+
+		verify(bookingClient).getActiveBookings(eventId);
+
+		// Verifico che non venga effettuato il salvataggio
+		verify(eventRepository, never()).save(any(Event.class));
+	}
+	@Test
+	void shouldAllowCapacityAboveActiveBookings() {
+
+		// Arrange
+		Long eventId = 4L;
+		LocalDateTime eventDate = LocalDateTime.now().plusDays(10);
+
+		Event event = new Event();
+
+		ReflectionTestUtils.setField(event, "idEvent", eventId);
+
+		event.setTitle("Concerto");
+		event.setDescription("Evento musicale");
+		event.setLocation("Roma");
+		event.setEventDate(eventDate);
+		event.setMaxSeats(15L);
+
+		EventRequestDTO request = new EventRequestDTO();
+
+		request.setTitle("Concerto");
+		request.setDescription("Evento musicale");
+		request.setLocation("Roma");
+		request.setEventDate(eventDate);
+		request.setMaxSeats(20L);
+
+		when(eventRepository.findById(eventId))
+				.thenReturn(Optional.of(event));
+
+		when(bookingClient.getActiveBookings(eventId))
+				.thenReturn(15L);
+
+		when(eventRepository.save(any(Event.class)))
+				.thenAnswer(invocation -> invocation.getArgument(0));
+
+		// Act & Assert
+		assertDoesNotThrow(() ->
+				eventService.updateEvent(eventId, request));
+
+		verify(bookingClient).getActiveBookings(eventId);
+
+		verify(eventRepository).save(any(Event.class));
+
+		assertEquals(20L, event.getMaxSeats());
+	}
+
+
+	@Test
+	void shouldRejectUpdateWhenBookingServiceIsUnavailable() {
+
+		Long eventId = 4L;
+		LocalDateTime eventDate = LocalDateTime.now().plusDays(10);
+		Event event = new Event();
+
+		ReflectionTestUtils.setField(event, "idEvent", eventId);
+
+		event.setTitle("Concerto");
+		event.setDescription("Evento musicale");
+		event.setLocation("Roma");
+		event.setEventDate(eventDate);
+		event.setMaxSeats(15L);
+
+		EventRequestDTO request = new EventRequestDTO();
+
+		request.setTitle("Concerto");
+		request.setDescription("Evento musicale");
+		request.setLocation("Roma");
+		request.setEventDate(eventDate);
+		request.setMaxSeats(20L);
+
+		when(eventRepository.findById(eventId))
+				.thenReturn(Optional.of(event));
+
+		when(bookingClient.getActiveBookings(eventId))
+				.thenThrow(new BookingServiceUnavailableException(
+						"Booking Service is currently unavailable",
+						new IOException("Connection failed")
+				));
+
+
+		assertThrows(
+				BookingServiceUnavailableException.class,
+				() -> eventService.updateEvent(eventId, request)
+		);
+
+		verify(bookingClient).getActiveBookings(eventId);
+		verify(eventRepository, never()).save(any(Event.class));
+		assertEquals(15L, event.getMaxSeats());
 	}
 
 }
