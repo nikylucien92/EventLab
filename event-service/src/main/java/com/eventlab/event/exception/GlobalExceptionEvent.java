@@ -85,4 +85,40 @@ public class GlobalExceptionEvent {
 		return ResponseEntity.status(status).body(error);
 	}
 
+	@ExceptionHandler(InvalidCapacityException.class)
+	public ResponseEntity<ErrorResponseDto> handleInvalidCapacity(
+			InvalidCapacityException ex,
+			WebRequest request) {
+
+		return buildResponse(
+				HttpStatus.CONFLICT,
+				ex.getMessage(),
+				request
+		);
+	}
+
+	@ExceptionHandler(BookingServiceUnavailableException.class)
+	public ResponseEntity<ErrorResponseDto> handleBookingUnavailable(
+			BookingServiceUnavailableException ex,
+			WebRequest request) {
+
+		return buildResponse(
+				HttpStatus.SERVICE_UNAVAILABLE,
+				ex.getMessage(),
+				request
+		);
+	}
+
+	@ExceptionHandler(BookingServiceException.class)
+	public ResponseEntity<ErrorResponseDto> handleBookingServiceError(
+			BookingServiceException ex,
+			WebRequest request) {
+
+		return buildResponse(
+				HttpStatus.BAD_GATEWAY,
+				ex.getMessage(),
+				request
+		);
+	}
+
 }

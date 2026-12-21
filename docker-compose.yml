@@ -12,7 +12,11 @@ services:
       - mysql_data:/var/lib/mysql
       - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -u \"$$MYSQL_USER\" -p\"$$MYSQL_PASSWORD\" booking_db -e 'SELECT 1'"]
+      test:
+        [
+          "CMD-SHELL",
+          'mysql -h 127.0.0.1 -u "$$MYSQL_USER" -p"$$MYSQL_PASSWORD" booking_db -e ''SELECT 1''',
+        ]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -28,6 +32,7 @@ services:
       DB_PASSWORD: ${MYSQL_PASSWORD}
       ADMIN_USERNAME: ${ADMIN_USERNAME}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      BOOKING_SERVICE_URL: http://booking-service:8082
     depends_on:
       mysql:
         condition: service_healthy

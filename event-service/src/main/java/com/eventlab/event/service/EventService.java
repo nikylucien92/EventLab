@@ -2,8 +2,10 @@ package com.eventlab.event.service;
 
 import com.eventlab.event.Dto.EventRequestDTO;
 import com.eventlab.event.Dto.EventResponseDTO;
+import com.eventlab.event.client.BookingClient;
 import com.eventlab.event.entity.Event;
 import com.eventlab.event.exception.DuplicateEventException;
+import com.eventlab.event.exception.InvalidCapacityException;
 import com.eventlab.event.mapper.EventMapper;
 import com.eventlab.event.repository.EventRepository;
 import jakarta.persistence.EntityNotFoundException;
@@ -21,6 +23,7 @@ public class EventService {
 
 	private final EventRepository eventRepository;
 	private final EventMapper eventMapper;
+	private final BookingClient bookingClient;
 
 	public List<EventResponseDTO> getAllEvents(){
 
@@ -68,6 +71,7 @@ public class EventService {
 							+ eventRequestDTO.getTitle()
 			);
 		}
+		validateCapacity(id, eventRequestDTO.getMaxSeats());
 
 		event.setTitle(eventRequestDTO.getTitle());
 		event.setDescription(eventRequestDTO.getDescription());
@@ -79,5 +83,17 @@ public class EventService {
 
 		return eventMapper.toDto(updatedEvent);
 	}
+
+	private void validateCapacity(Long eventId, Long newMaxSeats) {
+
+		long activeBookings = bookingClient.getActiveBookings(eventId);
+
+		if (newMaxSeats < activeBookings) {
+			throw new InvalidCapacityException(
+					"Maximum seats cannot be lower than active bookings ("
+							+ activeBookings + ")");
+		}
+	}
+
 }
 
