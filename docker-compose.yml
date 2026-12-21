@@ -53,6 +53,11 @@ services:
         condition: service_healthy
       event-service:
         condition: service_started
+        
+  frontend:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:5500:80"
 
 volumes:
   mysql_data:
