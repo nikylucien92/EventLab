@@ -3,6 +3,7 @@ package com.eventlab.event.Dto;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -17,6 +18,7 @@ import java.time.LocalDateTime;
 public class EventRequestDTO {
 
 	@NotBlank(message = "Il titolo è obbligatorio")
+	@Size(max = 100, message = "Il titolo non può superare 100 caratteri")
 	private String title;
 
 	private String description;

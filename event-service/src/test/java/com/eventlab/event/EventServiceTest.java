@@ -289,4 +289,23 @@ public class EventServiceTest {
 		assertEquals(15L, event.getMaxSeats());
 	}
 
+	@Test
+	void shouldRejectEventCreationWhenDateIsInThePast() {
+
+		EventRequestDTO request = new EventRequestDTO();
+
+		request.setTitle("Workshop Java");
+		request.setDescription("Introduzione a Java");
+		request.setLocation("Napoli");
+		request.setEventDate(LocalDateTime.now().minusDays(1));
+		request.setMaxSeats(10L);
+
+		assertThrows(
+				IllegalArgumentException.class,
+				() -> eventService.createEvent(request)
+		);
+
+		verify(eventRepository, never()).save(any(Event.class));
+	}
+
 }
