@@ -13,6 +13,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -48,11 +49,22 @@ public class EventService {
 
 	public EventResponseDTO createEvent(EventRequestDTO eventRequestDTO) {
 
-    if (eventRepository.existsByTitle(eventRequestDTO.getTitle())) {
-        throw new DuplicateEventException("Esiste già un evento con titolo : " + eventRequestDTO.getTitle());
-    }
-		Event event=eventMapper.toEntity(eventRequestDTO);
+		if (!eventRequestDTO.getEventDate().isAfter(LocalDateTime.now())) {
+			throw new IllegalArgumentException(
+					"La data dell'evento deve essere futura"
+			);
+		}
+
+		if (eventRepository.existsByTitle(eventRequestDTO.getTitle())) {
+			throw new DuplicateEventException(
+					"Esiste già un evento con titolo: "
+							+ eventRequestDTO.getTitle()
+			);
+		}
+
+		Event event = eventMapper.toEntity(eventRequestDTO);
 		eventRepository.save(event);
+
 		return eventMapper.toDto(event);
 	}
 

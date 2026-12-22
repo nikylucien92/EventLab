@@ -121,4 +121,16 @@ public class GlobalExceptionEvent {
 		);
 	}
 
+	@ExceptionHandler(IllegalArgumentException.class)
+	public ResponseEntity<ErrorResponseDto> handleIllegalArgument(
+			IllegalArgumentException ex,
+			WebRequest request) {
+
+		return buildResponse(
+				HttpStatus.BAD_REQUEST,
+				ex.getMessage(),
+				request
+		);
+	}
+
 }
