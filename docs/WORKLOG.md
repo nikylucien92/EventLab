@@ -60,12 +60,6 @@ I test automatici realizzati con JUnit 5, Mockito e MockMvc sono presenti nei ri
 | Credenziali locali condivise accidentalmente | Bassa | Alto | File .env escluso da Git e distribuzione di .env.example. | Entrambi |
 | Incoerenze di capienza in scenari concorrenti non coperti dal collaudo | Bassa nello scenario dimostrativo | Alto | Controlli lato backend, test concorrenti e limiti della sincronizzazione documentati. | Entrambi |
 
-## Attività prima della consegna
-
-- Verificare le validazioni del titolo (massimo 100 caratteri) e della data futura per la creazione degli eventi, previste dal documento iniziale; non risultano complete nel codice esaminato.
-- Registrare gli esiti puntuali dei test ancora da confermare e rieseguire la verifica finale.
-- Completare gli orari mancanti, integrare la documentazione in develop e preparare presentazione e demo.
-
 ## Utilizzo degli strumenti AI
 
 Gli strumenti AI sono stati utilizzati come supporto per chiarire concetti del corso (microservizi, Docker, Spring Security, JUnit e Mockito), individuare errori, ragionare sui casi limite, predisporre esempi di codice e test e organizzare la documentazione. Le soluzioni sono state discusse, adattate al progetto e progressivamente verificate dal team. Per due casi significativi si rimanda a `docs/AI_REPORT.md`. Il diario è stato aggiornato con l'assistenza AI a partire dalla cronologia Git e dalle attività riportate dal team.
