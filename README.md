@@ -27,6 +27,32 @@ Il progetto permette a un operatore di creare e modificare eventi, controllare l
 - Blocco delle prenotazioni per eventi inesistenti, scaduti o completi.
 - Verifica della capienza rispetto alle prenotazioni esistenti prima della modifica di un evento.
 
+## Screenshot dell'applicazione
+
+### Area partecipante - Elenco degli eventi
+
+Consultazione degli eventi con indicazione dei posti disponibili e dello stato della capienza.
+
+![Elenco eventi e disponibilità](docs/screenshots/home.webp)
+
+### Area partecipante - Prenotazione
+
+Modulo per prenotare un posto inserendo nome ed e-mail.
+
+![Modulo di prenotazione](docs/screenshots/bookingPage.webp)
+
+### Area operatore - Creazione di un evento
+
+Modulo per inserire i dati di un nuovo evento.
+
+![Creazione di un evento](docs/screenshots/EventPanel.webp)
+
+### Area operatore - Gestione delle prenotazioni
+
+Riepilogo degli eventi, delle prenotazioni attive e delle operazioni di annullamento.
+
+![Gestione eventi e prenotazioni](docs/screenshots/bookings.webp)
+
 ## Tecnologie utilizzate
 
 | Ambito | Tecnologia |
@@ -75,6 +101,7 @@ EventLab/
 ├── database/
 │   └── init.sql          # Inizializzazione MySQL
 ├── docs/                 # Documentazione tecnica e di utilizzo
+│   └── screenshots/     # Immagini dell’applicazione
 ├── scripts/
 │   └── concurrency_test.py
 ├── .env.example          # Modello delle variabili d'ambiente
