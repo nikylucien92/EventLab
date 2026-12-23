@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prenota il tuo posto | EventLab</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
+    />
+    <link rel="stylesheet" href="css/visitor.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div><i class="bi bi-calendar"></i> EventLab</div>
+    </header>
+
+    <main class="booking-card">
+      <a href="index.html" class="back"
+        ><i class="bi bi-arrow-left"></i> Torna agli eventi</a
+      >
+      <h1>Prenota il tuo posto</h1>
+
+      <div class="summary">
+        <div>
+          <h2 id="summary-title">Caricamento...</h2>
+          <div class="meta">
+            <span
+              ><i class="bi bi-calendar"></i> <span id="summary-date"></span
+            ></span>
+            <span
+              ><i class="bi bi-geo-alt"></i> <span id="summary-location"></span
+            ></span>
+            <span
+              ><i class="bi bi-people"></i> <span id="summary-seats"></span
+            ></span>
+          </div>
+        </div>
+      </div>
+
+      <form id="booking-form">
+        <label for="participant-name">Nome partecipante <b>*</b></label>
+        <input
+          id="participant-name"
+          type="text"
+          placeholder="Inserisci il tuo nome"
+          required
+        />
+
+        <label for="email">E-mail <b>*</b></label>
+        <input id="email" type="email" placeholder="nome@esempio.it" required />
+
+        <button type="submit" id="confirm" disabled>
+          <i class="bi bi-calendar"></i> Conferma prenotazione
+        </button>
+        <p id="message" role="status"></p>
+      </form>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/booking.js"></script>
+  </body>
+</html>

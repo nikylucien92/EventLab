@@ -1,0 +1,4 @@
+CREATE DATABASE IF NOT EXISTS event_db;
+CREATE DATABASE IF NOT EXISTS booking_db;
+
+GRANT ALL PRIVILEGES ON booking_db.* TO 'eventlab'@'%';

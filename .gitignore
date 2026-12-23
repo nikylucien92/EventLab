@@ -1,0 +1,21 @@
+### IntelliJ IDEA ###
+.idea/
+.iml
+.iws
+.ipr
+
+### Build ###
+out/
+target/
+
+### Environment variables ###
+.env
+.env.
+!.env.example
+
+### VS Code ###
+.vscode/
+
+### Operating systems ###
+.DS_Store
+Thumbs.db
