@@ -102,7 +102,6 @@ git clone <URL_DELLA_REPOSITORY>
 cd EventLab
 ```
 
-Utilizzare il branch consegnato dal team (durante lo sviluppo, `develop`). Se necessario, selezionarlo prima di proseguire.
 
 ### 2. Configurare le variabili d'ambiente
 
