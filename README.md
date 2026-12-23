@@ -33,25 +33,25 @@ Il progetto permette a un operatore di creare e modificare eventi, controllare l
 
 Consultazione degli eventi con indicazione dei posti disponibili e dello stato della capienza.
 
-![Elenco eventi e disponibilità](docs/screenshots/home.webp)
+![Elenco eventi e disponibilità](docs/screenshots/home.png)
 
 ### Area partecipante - Prenotazione
 
 Modulo per prenotare un posto inserendo nome ed e-mail.
 
-![Modulo di prenotazione](docs/screenshots/bookingPage.webp)
+![Modulo di prenotazione](docs/screenshots/bookingPage.png)
 
 ### Area operatore - Creazione di un evento
 
 Modulo per inserire i dati di un nuovo evento.
 
-![Creazione di un evento](docs/screenshots/EventPanel.webp)
+![Creazione di un evento](docs/screenshots/EventPanel.png)
 
 ### Area operatore - Gestione delle prenotazioni
 
 Riepilogo degli eventi, delle prenotazioni attive e delle operazioni di annullamento.
 
-![Gestione eventi e prenotazioni](docs/screenshots/bookings.webp)
+![Gestione eventi e prenotazioni](docs/screenshots/bookings.png)
 
 ## Tecnologie utilizzate
 
