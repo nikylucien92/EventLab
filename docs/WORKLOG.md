@@ -24,6 +24,7 @@
 | 22/12/2026 | 09:00 - 13:00 | Completamento della documentazione finale. | Aggiornamento del WORKLOG.md e creazione della Guida alla documentazione da allegare alla consegna del progetto. | Organizzazione del materiale per facilitarne la consultazione da parte del referente. |
 | 22/12/2026 | 14:00 - 18:00 | Completamento delle validazioni dell'Event Service e revisione del diario di progetto. | Validazione del titolo e della data degli eventi (PR #43, `7085b2d`); aggiornamento del WORKLOG.md (`b6b9415`, `e232e28`). | Allineamento delle validazioni ai requisiti obbligatori e rimozione delle informazioni superflue dalla documentazione. |
 | 23/12/2026 | 09:00 - 13:00 | Integrazione della versione definitiva nel ramo main, collaudo da installazione pulita e miglioramento del README. | Merge di develop in main (PR #44, `f1c004b`); aggiornamento delle istruzioni (`10c64b8`); inserimento degli screenshot dell'applicazione (`ec61ecd`, `87aeae1`). | Simulazione dell'installazione da parte del valutatore e preparazione della repository per la consegna finale. 
+| 23/12/2026 | 14:00 - 18:00 | Testing finale dell'applicazione e preparazione della consegna. | Verifica delle funzionalità principali, controllo della documentazione e della versione definitiva presente su GitHub. | Ultimo collaudo di EventLab e chiusura del project work. |
 
 ## Registro sintetico dei test
 
